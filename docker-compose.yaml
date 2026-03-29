@@ -1,0 +1,28 @@
+services:
+  # Comment out the lines, service by service. Show how to run a container, then proceed with multiple containers
+  backend:
+    build:
+      context: ./backend
+    image: chuan/backend:1.0
+    container_name: backend
+    # command: ["tail", "-f", "/dev/null"]
+    # tty: true
+    ports:
+      - 5000:5000
+    networks:
+      - web_app_net
+  
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #   image: chuan/frontend:1.0
+  #   container_name: frontend
+  #   ports:
+  #     - 3000:3000
+  #   networks:
+  #     - web_app_net  
+
+networks:
+  web_app_net:
+    name: web_app_net
+    driver: bridge
